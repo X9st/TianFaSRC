@@ -1,0 +1,111 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tianfa
+      POSTGRES_USER: tianfa
+      POSTGRES_PASSWORD: tianfa
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tianfa -d tianfa"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TIANFA_HTTP_ADDR: :8080
+      TIANFA_PROXY_ADDR: :8081
+      TIANFA_DATABASE_URL: postgres://tianfa:tianfa@postgres:5432/tianfa?sslmode=disable
+      TIANFA_DATA_DIR: /var/lib/tianfa
+      TIANFA_LOG_LEVEL: info
+      TIANFA_BROWSER_SOCKET: /run/tianfa-browser/control.sock
+      TIANFA_BROWSER_PROXY_SOCKET: /run/tianfa-browser/proxy.sock
+      TIANFA_TOOL_PROTOCOL: auto
+      # bash.run: each Worker run gets a disposable container on this network.
+      # Build the image first: docker build -f Dockerfile.agent -t tianfa-agent:latest .
+      TIANFA_SANDBOX_IMAGE: ${TIANFA_SANDBOX_IMAGE:-tianfa-agent:latest}
+      TIANFA_SANDBOX_NETWORK: tianfa-egress
+      # Sandboxes use --dns 127.0.0.1, so the proxy must be a literal IP.
+      TIANFA_SANDBOX_EGRESS_URL: http://172.30.0.2:8081
+      # P9-B1: one Playwright MCP sidecar per Worker run. Empty disables it;
+      # browser.run remains the fallback.
+      TIANFA_BROWSER_MCP_IMAGE: ${TIANFA_BROWSER_MCP_IMAGE:-tianfa-browser-mcp:latest}
+      TIANFA_BROWSER_MCP_NETWORK: tianfa-egress
+      TIANFA_ASSET_ENRICH: ${TIANFA_ASSET_ENRICH:-1}
+      TIANFA_WORKER_REFUEL: ${TIANFA_WORKER_REFUEL:-1}
+      TIANFA_SANDBOX_TTL: "3600"
+    ports:
+      - "${TIANFA_HOST_PORT:-8080}:8080"
+      - "127.0.0.1:${TIANFA_PROXY_HOST_PORT:-8081}:8081"
+    volumes:
+      - ${TIANFA_DATA_HOST_PATH:-./data}:/var/lib/tianfa
+      - ${TIANFA_SKILLS_HOST_PATH:-./skills}:/app/skills:ro
+      - browser-ipc:/run/tianfa-browser
+      # Required only when bash.run is enabled. The app creates per-run
+      # sandboxes through the host Docker daemon; never mount this into the
+      # sandbox itself.
+      - /var/run/docker.sock:/var/run/docker.sock
+    # Docker Desktop exposes the socket as root:root; the non-root app user
+    # needs the root group to talk to it. The sandbox never gets this socket.
+    group_add:
+      - "0"
+    restart: unless-stopped
+
+  # Single egress choke point for Worker sandboxes. It joins the private
+  # sandbox network and the backend network (for PostgreSQL), so a sandbox can
+  # reach the proxy but not the app or database.
+  egress:
+    profiles: ["sandbox"]
+    build: .
+    entrypoint: ["/usr/local/bin/tianfa-egressd"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TIANFA_DATABASE_URL: postgres://tianfa:tianfa@postgres:5432/tianfa?sslmode=disable
+      TIANFA_DATA_DIR: /var/lib/tianfa
+      TIANFA_EGRESS_ADDR: :8081
+      TIANFA_LAB_ALLOW_PRIVATE: ${TIANFA_LAB_ALLOW_PRIVATE:-1}
+    volumes:
+      - ${TIANFA_DATA_HOST_PATH:-./data}:/var/lib/tianfa
+    networks:
+      default:
+      egressnet:
+        ipv4_address: 172.30.0.2
+    restart: unless-stopped
+
+  browser:
+    build:
+      context: .
+      dockerfile: Dockerfile.browser
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:mode=1777,size=512m
+      - /home/tianfa:uid=100,gid=101,mode=0700,size=64m
+    volumes:
+      - browser-ipc:/run/tianfa-browser
+    depends_on:
+      - app
+    restart: unless-stopped
+
+networks:
+  egressnet:
+    name: tianfa-egress
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  postgres-data:
+  browser-ipc:
+

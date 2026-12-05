@@ -1,0 +1,10 @@
+{
+  "id": "c10-code-sql",
+  "case_id": "code-sql-placeholder",
+  "host": "c10-code-sql.bench.lab",
+  "kind": "code",
+  "paths": [
+    "/"
+  ],
+  "features": []
+}

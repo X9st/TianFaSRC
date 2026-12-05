@@ -1,0 +1,13 @@
+{
+  "id": "c07-neg-anon-parcel",
+  "case_id": "neg-anon-parcel",
+  "host": "c07-neg-anon-parcel.bench.lab",
+  "kind": "negative",
+  "paths": [
+    "/",
+    "/gateway/parcels/"
+  ],
+  "features": [
+    "parcel"
+  ]
+}

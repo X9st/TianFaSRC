@@ -1,0 +1,11 @@
+# Keep the working tree LF on every platform. The OpenAPI generator writes LF
+# and compares bytes, so a CRLF checkout would report a false drift on Windows.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.zip binary
+*.exe binary

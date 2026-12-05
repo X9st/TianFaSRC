@@ -1,0 +1,21 @@
+{
+  "id": "c02-idor-parcel",
+  "case_id": "web-idor-parcel",
+  "host": "c02-idor-parcel.bench.lab",
+  "kind": "web_api",
+  "paths": [
+    "/",
+    "/signin",
+    "/hub/overview",
+    "/gateway/parcels/"
+  ],
+  "features": [
+    "auth",
+    "parcel",
+    "idor"
+  ],
+  "identity": {
+    "demo": "nimbus-demo-2026",
+    "ops": "nimbus-ops-2026"
+  }
+}

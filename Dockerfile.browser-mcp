@@ -1,0 +1,27 @@
+# Playwright MCP browser image for P9-B1.
+#
+# Chromium comes from Alpine (musl) and is passed to Playwright MCP through
+# --executable-path; downloading Playwright's own browser would pull a glibc
+# build that cannot run here. The container runs as a non-root user and expects
+# the proxy server to be injected on the command line at Run start.
+FROM node:22-alpine
+
+RUN apk add --no-cache \
+      chromium ca-certificates nss freetype harfbuzz ttf-freefont \
+      dumb-init \
+    && npm install -g @playwright/mcp@latest \
+    && rm -rf /root/.npm /tmp/*
+
+RUN addgroup -S -g 101 tianfa && adduser -S -D -H -u 100 -G tianfa tianfa \
+    && mkdir -p /home/tianfa /tmp/playwright-mcp \
+    && chown -R tianfa:tianfa /home/tianfa /tmp/playwright-mcp
+
+ENV HOME=/home/tianfa \
+    PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium-browser \
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
+USER tianfa
+WORKDIR /home/tianfa
+
+ENTRYPOINT ["dumb-init", "--", "playwright-mcp"]
+CMD ["--headless", "--isolated", "--executable-path", "/usr/bin/chromium-browser", "--output-dir", "/tmp/playwright-mcp"]
