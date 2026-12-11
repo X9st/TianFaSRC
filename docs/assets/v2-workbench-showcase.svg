@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="天罚 TianFa v0.2.0 V2 工作台能力全景">
+  <rect width="1200" height="440" rx="16" fill="#0a0c10"/>
+  <rect x="1" y="1" width="1198" height="438" rx="15" fill="none" stroke="#1e2634" stroke-width="1.5"/>
+
+  <!-- Top Header Strip -->
+  <rect x="16" y="16" width="1168" height="44" rx="10" fill="#101319" stroke="#1e2634"/>
+  <circle cx="38" cy="38" r="5" fill="#2dd4bf"/>
+  <text x="54" y="43" fill="#edf1f7" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif" font-size="14" font-weight="700">天罚 TIANFA · V2 任务工作台</text>
+  <text x="256" y="43" fill="#2dd4bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">执行流  |  双图画布  |  概览  |  方向  |  漏洞证据  |  流量  |  报告  |  设置</text>
+  <rect x="944" y="26" width="108" height="24" rx="6" fill="#132a28" stroke="#235c55"/>
+  <text x="958" y="42" fill="#2dd4bf" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="11.5" font-weight="600">旁路快问 /btw</text>
+  <rect x="1062" y="26" width="106" height="24" rx="6" fill="#151922" stroke="#263042"/>
+  <text x="1078" y="42" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5">⌘K 快速跳转</text>
+
+  <!-- Card 1: Dual Graph Canvas -->
+  <rect x="16" y="74" width="576" height="170" rx="12" fill="#101319" stroke="#1e2634"/>
+  <text x="36" y="102" fill="#2dd4bf" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="13" font-weight="700">01 · 双图交互画布（客观攻击面热力树 + 主观推理因果 DAG）</text>
+  <rect x="36" y="116" width="180" height="110" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <circle cx="52" cy="136" r="4" fill="#f87171"/>
+  <text x="64" y="140" fill="#edf1f7" font-family="ui-monospace,monospace" font-size="11">/api/orders/{id}</text>
+  <circle cx="52" cy="160" r="4" fill="#34d399"/>
+  <text x="64" y="164" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">/api/user/profile</text>
+  <circle cx="52" cy="184" r="4" fill="#64748b"/>
+  <text x="64" y="188" fill="#64748b" font-family="ui-monospace,monospace" font-size="11">/api/admin/export</text>
+  <text x="50" y="212" fill="#2dd4bf" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="10.5">点击靶心一键派发专项探测</text>
+
+  <!-- Mini DAG inside Card 1 -->
+  <rect x="232" y="116" width="340" height="110" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <rect x="248" y="152" width="76" height="36" rx="6" fill="#151922" stroke="#64748b"/>
+  <text x="262" y="174" fill="#edf1f7" font-family="-apple-system,sans-serif" font-size="11">目标 Goal</text>
+  <line x1="324" y1="170" x2="352" y2="146" stroke="#2dd4bf" stroke-width="1.6"/>
+  <line x1="324" y1="170" x2="352" y2="194" stroke="#475569" stroke-width="1.2"/>
+  <rect x="352" y="128" width="88" height="34" rx="6" fill="#151922" stroke="#2dd4bf"/>
+  <text x="364" y="149" fill="#2dd4bf" font-family="-apple-system,sans-serif" font-size="11">方向 Intent</text>
+  <rect x="352" y="178" width="88" height="34" rx="6" fill="#151922" stroke="#475569"/>
+  <text x="364" y="199" fill="#94a3b8" font-family="-apple-system,sans-serif" font-size="11">排除 Fact (-)</text>
+  <line x1="440" y1="145" x2="468" y2="145" stroke="#2dd4bf" stroke-width="1.6"/>
+  <rect x="468" y="128" width="90" height="34" rx="6" fill="#241418" stroke="#f87171"/>
+  <text x="480" y="149" fill="#f87171" font-family="-apple-system,sans-serif" font-size="11" font-weight="600">漏洞 Finding</text>
+  <text x="468" y="198" fill="#64748b" font-family="-apple-system,sans-serif" font-size="10.5">上下游血缘实时溯源</text>
+
+  <!-- Card 2: Tri-Diff Panel -->
+  <rect x="608" y="74" width="576" height="170" rx="12" fill="#101319" stroke="#1e2634"/>
+  <text x="628" y="102" fill="#fbbf24" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="13" font-weight="700">02 · 三联语义差分实验室（Baseline / Proof / Control）</text>
+  <rect x="628" y="116" width="536" height="110" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <text x="644" y="138" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">JSON 字段路径             Baseline (身份A)     Proof (身份B探针)    Control (负对照)</text>
+  <line x1="636" y1="146" x2="1156" y2="146" stroke="#1e2634"/>
+  <text x="644" y="164" fill="#64748b" font-family="ui-monospace,monospace" font-size="11">meta.request_id          &lt;动态噪声已剥离&gt;      &lt;动态噪声已剥离&gt;      &lt;动态噪声已剥离&gt;</text>
+  <rect x="636" y="173" width="520" height="22" rx="4" fill="#2b1419"/>
+  <text x="644" y="188" fill="#f87171" font-family="ui-monospace,monospace" font-size="11" font-weight="700">data.owner_uid           u_10086              u_10086  [越权命中]   null (HTTP 404)</text>
+  <text x="644" y="213" fill="#2dd4bf" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="11">自动配对同接口三元组 · 一键复制完整 cURL 复现命令与 SRC 标准投稿 Markdown</text>
+
+  <!-- Card 3: Built-in src-hunt KB + BM25 -->
+  <rect x="16" y="256" width="576" height="168" rx="12" fill="#101319" stroke="#1e2634"/>
+  <text x="36" y="284" fill="#a78bfa" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="13" font-weight="700">03 · 官方内置 src-hunt 知识库（148 文件全量嵌入 + Go Okapi BM25）</text>
+  <rect x="36" y="298" width="124" height="54" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <text x="48" y="318" fill="#64748b" font-family="-apple-system,sans-serif" font-size="11">专项技法手册</text>
+  <text x="48" y="340" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="16" font-weight="700">60 篇</text>
+  <rect x="172" y="298" width="124" height="54" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <text x="184" y="318" fill="#64748b" font-family="-apple-system,sans-serif" font-size="11">门禁规则与攻击链</text>
+  <text x="184" y="340" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="16" font-weight="700">19 份</text>
+  <rect x="308" y="298" width="124" height="54" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <text x="320" y="318" fill="#64748b" font-family="-apple-system,sans-serif" font-size="11">检查表与变体参考</text>
+  <text x="320" y="340" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="16" font-weight="700">31 份</text>
+  <rect x="444" y="298" width="128" height="54" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <text x="456" y="318" fill="#64748b" font-family="-apple-system,sans-serif" font-size="11">实战正负向语料</text>
+  <text x="456" y="340" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="16" font-weight="700">397 条</text>
+  <text x="36" y="380" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11.5">skill.kb_search (BM25 定位)  →  skill.kb_read (按行精读)  →  skill.corpus_query (反证排噪)</text>
+  <text x="36" y="402" fill="#64748b" font-family="-apple-system,sans-serif" font-size="11">Planner 与 Worker 双端共享检索，零外部依赖编译进单二进制，沙箱同步挂载路径字典</text>
+
+  <!-- Card 4: Dual-Pane Packet Inspector & Grouped Management -->
+  <rect x="608" y="256" width="576" height="168" rx="12" fill="#101319" stroke="#1e2634"/>
+  <text x="628" y="284" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="13" font-weight="700">04 · 双栏报文检视器 + 任务 / 资产 / 流量分组分页与清理管控</text>
+  <rect x="628" y="298" width="262" height="76" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <text x="642" y="317" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="11" font-weight="700">REQUEST · 请求原始报文</text>
+  <text x="642" y="337" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10.5">POST /api/v1/orders HTTP/1.1</text>
+  <text x="642" y="355" fill="#64748b" font-family="ui-monospace,monospace" font-size="10.5">{"order_id": 1001, "uid": "u_2"}</text>
+  <rect x="902" y="298" width="262" height="76" rx="8" fill="#0a0c10" stroke="#1e2634"/>
+  <text x="916" y="317" fill="#34d399" font-family="ui-monospace,monospace" font-size="11" font-weight="700">RESPONSE · JSON 自动美化</text>
+  <text x="916" y="337" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10.5">HTTP/1.1 200 OK · SHA-256 校验</text>
+  <text x="916" y="355" fill="#64748b" font-family="ui-monospace,monospace" font-size="10.5">支持行级检索 · 复制 cURL · 派发测试</text>
+  <text x="628" y="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="11">多维状态/类型分类 · 按站点/Host 折叠分组 · 分页控件 · 单删/批量清理（不破坏已绑定证据）</text>
+</svg>

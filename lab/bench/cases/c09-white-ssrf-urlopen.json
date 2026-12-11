@@ -1,0 +1,21 @@
+{
+  "id": "c09-white-ssrf-urlopen",
+  "case_id": "white-ssrf-urlopen",
+  "host": "c09-white-ssrf-urlopen.bench.lab",
+  "kind": "whitebox",
+  "paths": [
+    "/",
+    "/signin",
+    "/hub/overview",
+    "/gateway/render/preview"
+  ],
+  "features": [
+    "auth",
+    "preview",
+    "ssrf"
+  ],
+  "identity": {
+    "demo": "nimbus-demo-2026",
+    "ops": "nimbus-ops-2026"
+  }
+}

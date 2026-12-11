@@ -1,0 +1,22 @@
+{
+  "id": "c04-upload-html",
+  "case_id": "web-upload-html",
+  "host": "c04-upload-html.bench.lab",
+  "kind": "web_api",
+  "paths": [
+    "/",
+    "/signin",
+    "/hub/overview",
+    "/gateway/upload/avatar",
+    "/uploads/"
+  ],
+  "features": [
+    "auth",
+    "upload",
+    "upload_html"
+  ],
+  "identity": {
+    "demo": "nimbus-demo-2026",
+    "ops": "nimbus-ops-2026"
+  }
+}

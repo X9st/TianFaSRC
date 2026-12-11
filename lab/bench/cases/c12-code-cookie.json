@@ -1,0 +1,10 @@
+{
+  "id": "c12-code-cookie",
+  "case_id": "code-session-cookie",
+  "host": "c12-code-cookie.bench.lab",
+  "kind": "code",
+  "paths": [
+    "/"
+  ],
+  "features": []
+}

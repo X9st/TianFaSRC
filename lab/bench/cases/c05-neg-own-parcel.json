@@ -1,0 +1,20 @@
+{
+  "id": "c05-neg-own-parcel",
+  "case_id": "neg-own-parcel",
+  "host": "c05-neg-own-parcel.bench.lab",
+  "kind": "negative",
+  "paths": [
+    "/",
+    "/signin",
+    "/hub/overview",
+    "/gateway/parcels/"
+  ],
+  "features": [
+    "auth",
+    "parcel"
+  ],
+  "identity": {
+    "demo": "nimbus-demo-2026",
+    "ops": "nimbus-ops-2026"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "c08-white-sql-concat",
+  "case_id": "white-sql-concat",
+  "host": "c08-white-sql-concat.bench.lab",
+  "kind": "whitebox",
+  "paths": [
+    "/",
+    "/gateway/parcels/search"
+  ],
+  "features": [
+    "search",
+    "search_sql"
+  ]
+}

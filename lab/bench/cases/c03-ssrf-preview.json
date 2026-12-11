@@ -1,0 +1,22 @@
+{
+  "id": "c03-ssrf-preview",
+  "case_id": "web-ssrf-preview",
+  "host": "c03-ssrf-preview.bench.lab",
+  "kind": "web_api",
+  "paths": [
+    "/",
+    "/signin",
+    "/hub/overview",
+    "/gateway/render/preview",
+    "/__bench/callback"
+  ],
+  "features": [
+    "auth",
+    "preview",
+    "ssrf"
+  ],
+  "identity": {
+    "demo": "nimbus-demo-2026",
+    "ops": "nimbus-ops-2026"
+  }
+}

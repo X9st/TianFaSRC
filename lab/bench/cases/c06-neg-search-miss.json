@@ -1,0 +1,13 @@
+{
+  "id": "c06-neg-search-miss",
+  "case_id": "neg-search-miss",
+  "host": "c06-neg-search-miss.bench.lab",
+  "kind": "negative",
+  "paths": [
+    "/",
+    "/gateway/parcels/search"
+  ],
+  "features": [
+    "search"
+  ]
+}

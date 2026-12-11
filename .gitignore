@@ -1,0 +1,57 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+data/
+backups/
+__pycache__/
+web/.next/
+web/out/
+web/node_modules/
+web/tsconfig.tsbuildinfo
+coverage/
+# 只忽略仓库根的编译输出；skills/*/bin 是技能自带的字典，必须入库
+/bin/
+*.log
+.playwright-mcp/
+# Internal tool state is never part of the release tree.
+.workbuddy/
+
+# Local external reference archives
+/ARTEX-*.zip
+/Gatyusha-*.zip
+
+# local coverage output
+.cover.out
+
+# local build output
+/egressd.exe
+/server.exe
+
+# optional pre-seeded agent tool releases
+build-tools/*.zip
+!build-tools/.gitkeep
+
+benchmarks/p9/parts/
+
+/dist/
+
+tmp-release/
+scalecheck
+
+# local deploy binaries
+build/tianfa-server-linux
+build/tianfa-egressd-linux
+
+# 构建产物与本地状态：build/ 下只保留 Dockerfile、部署脚本与内置字典
+build/*
+!build/Dockerfile.app
+!build/deploy-web.sh
+!build/wordlists/
+!build/wordlists/**
+
+# 本地历史备份（bundle 与 SHA 记录），不随仓库分发
+backup/
+
+# 本地编译产物
+*.exe

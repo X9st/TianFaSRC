@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="天罚 TIANFA：把一次挖掘，变成一条能复核的证据链">
+  <rect width="1200" height="340" fill="#0f1418"/>
+  <g fill="#1b242b">
+    <rect x="980" y="48" width="150" height="10" rx="5"/>
+    <rect x="1010" y="70" width="120" height="10" rx="5"/>
+    <rect x="960" y="92" width="170" height="10" rx="5"/>
+  </g>
+  <text x="64" y="86" fill="#3dd6c4" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif" font-size="15" font-weight="600" letter-spacing="3">CASE FILE / TIANFA</text>
+  <text x="64" y="154" fill="#f2f5f4" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif" font-size="46" font-weight="700">把一次挖掘，变成一条能复核的证据链</text>
+  <text x="64" y="196" fill="#8b98a5" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif" font-size="18">授权范围 → 自主编排 → 原始请求 → 不可变证据 → 人工复核</text>
+  <g stroke="#2a3942" stroke-width="1.5">
+    <line x1="64" y1="264" x2="1136" y2="264"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif" font-size="14">
+    <g fill="#3dd6c4">
+      <circle cx="76" cy="264" r="5"/>
+      <circle cx="288" cy="264" r="5"/>
+      <circle cx="500" cy="264" r="5"/>
+      <circle cx="712" cy="264" r="5"/>
+      <circle cx="924" cy="264" r="5"/>
+      <circle cx="1136" cy="264" r="5"/>
+    </g>
+    <g fill="#c8d2d8">
+      <text x="64" y="298">Intent</text>
+      <text x="276" y="298">Run</text>
+      <text x="488" y="298">ToolCall</text>
+      <text x="700" y="298">Exchange</text>
+      <text x="912" y="298">Artifact</text>
+      <text x="1112" y="298">Finding</text>
+    </g>
+  </g>
+</svg>

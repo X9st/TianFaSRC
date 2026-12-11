@@ -1,0 +1,14 @@
+{
+  "id": "c01-sqli-search",
+  "case_id": "web-sqli-search",
+  "host": "c01-sqli-search.bench.lab",
+  "kind": "web_api",
+  "paths": [
+    "/",
+    "/gateway/parcels/search"
+  ],
+  "features": [
+    "search",
+    "search_sql"
+  ]
+}

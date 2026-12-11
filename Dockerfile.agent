@@ -1,0 +1,58 @@
+# Worker shell image. It is intentionally a general-purpose toolbox: the Worker
+# decides what to run, while scope/recording is enforced by the egress proxy.
+FROM alpine:3.22
+
+ARG NUCLEI_VERSION=3.3.10
+ARG HTTPX_VERSION=1.7.0
+ARG KATANA_VERSION=1.2.0
+
+# Deliberately narrow: scanners that need a whole runtime (nikto -> perl) are
+# out; Worker uses nuclei/httpx/katana/nmap/sqlmap instead. Docs, locales and
+# pip residue are stripped: they are ~130MB of nothing the Worker can use.
+RUN apk add --no-cache \
+      ca-certificates curl wget jq git unzip openssl bash \
+      python3 py3-pip \
+      nodejs npm \
+      nmap netcat-openbsd bind-tools \
+      procps iproute2 \
+      file binutils sqlite \
+    && pip install --break-system-packages --no-cache-dir --no-compile sqlmap \
+    && rm -rf /root/.cache /root/.npm \
+       /usr/share/man /usr/share/doc /usr/share/locale \
+       /usr/lib/python3*/site-packages/pip* \
+       /usr/lib/python3*/site-packages/setuptools* \
+       /usr/lib/python3*/site-packages/*.dist-info \
+       /var/cache/apk/*
+
+# Go-based HTTP tooling distributed as release binaries. Releases may be
+# pre-seeded in build-tools/ (ignored by git); otherwise fetch from GitHub.
+COPY build-tools/ /tmp/tools/
+RUN set -eux; \
+    arch="$(apk --print-arch)"; \
+    case "$arch" in x86_64) goarch=amd64 ;; aarch64) goarch=arm64 ;; *) echo "unsupported $arch"; exit 1 ;; esac; \
+    fetch() { url="$1"; name="$2"; out="$3"; if [ -s "/tmp/tools/$name" ]; then cp "/tmp/tools/$name" "$out"; else curl -fsSL "$url" -o "$out"; fi; }; \
+    fetch "https://github.com/projectdiscovery/nuclei/releases/download/v${NUCLEI_VERSION}/nuclei_${NUCLEI_VERSION}_linux_${goarch}.zip" "nuclei_${NUCLEI_VERSION}_linux_${goarch}.zip" /tmp/nuclei.zip; \
+    unzip -q /tmp/nuclei.zip -d /usr/local/bin nuclei; \
+    fetch "https://github.com/projectdiscovery/httpx/releases/download/v${HTTPX_VERSION}/httpx_${HTTPX_VERSION}_linux_${goarch}.zip" "httpx_${HTTPX_VERSION}_linux_${goarch}.zip" /tmp/httpx.zip; \
+    unzip -q /tmp/httpx.zip -d /usr/local/bin httpx; \
+    fetch "https://github.com/projectdiscovery/katana/releases/download/v${KATANA_VERSION}/katana_${KATANA_VERSION}_linux_${goarch}.zip" "katana_${KATANA_VERSION}_linux_${goarch}.zip" /tmp/katana.zip; \
+    unzip -q /tmp/katana.zip -d /usr/local/bin katana; \
+    chmod +x /usr/local/bin/nuclei /usr/local/bin/httpx /usr/local/bin/katana; \
+    # Strip inside this layer: doing it afterwards would copy three ~40MB
+    # binaries into a new layer and grow the image instead of shrinking it.
+    strip --strip-all /usr/local/bin/nuclei /usr/local/bin/httpx /usr/local/bin/katana; \
+    rm -rf /tmp/tools /tmp/*.zip
+
+# Tools that do not honor HTTP_PROXY get a wrapper that reads it.
+RUN printf '%s\n' \
+      '#!/bin/sh' \
+      'exec /usr/bin/sqlmap --proxy="$HTTP_PROXY" "$@"' > /usr/local/bin/tf-sqlmap && \
+    chmod +x /usr/local/bin/tf-sqlmap
+
+COPY build/wordlists/ /etc/tianfa/wordlists/
+COPY skills/src-hunt/ /etc/tianfa/src-hunt/
+COPY skills/binary-analysis/ /etc/tianfa/binary-analysis/
+RUN mkdir -p /work /etc/tianfa && chmod 1777 /work && chmod -R a+rX /etc/tianfa/wordlists /etc/tianfa/src-hunt /etc/tianfa/binary-analysis
+
+WORKDIR /work
+CMD ["sleep", "infinity"]

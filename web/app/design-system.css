@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/*
+ * 天罚 TianFa Design System — Linear / Raycast Aesthetic
+ * Isolated tokens under --tf-* so legacy .wb-root pages remain unaffected
+ * while refactored views use Tailwind v4 + semantic tokens.
+ */
+:root,
+html[data-wb-theme="dark"] {
+  --tf-canvas: #0a0c10;
+  --tf-surface: #101319;
+  --tf-surface-2: #151922;
+  --tf-elevated: #1a1f2b;
+  --tf-hover: rgba(255, 255, 255, 0.045);
+  --tf-active: rgba(255, 255, 255, 0.08);
+  --tf-border: rgba(255, 255, 255, 0.08);
+  --tf-border-strong: rgba(255, 255, 255, 0.15);
+  --tf-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+  --tf-text: #edf1f7;
+  --tf-text-secondary: #94a3b8;
+  --tf-text-muted: #64748b;
+
+  --tf-accent: #2dd4bf;
+  --tf-accent-hover: #5eead4;
+  --tf-accent-soft: rgba(45, 212, 191, 0.11);
+  --tf-accent-border: rgba(45, 212, 191, 0.28);
+  --tf-on-accent: #042420;
+
+  --tf-success: #34d399;
+  --tf-success-soft: rgba(52, 211, 153, 0.12);
+  --tf-success-border: rgba(52, 211, 153, 0.26);
+
+  --tf-warn: #fbbf24;
+  --tf-warn-soft: rgba(251, 191, 36, 0.12);
+  --tf-warn-border: rgba(251, 191, 36, 0.30);
+
+  --tf-danger: #f87171;
+  --tf-danger-soft: rgba(248, 113, 113, 0.12);
+  --tf-danger-border: rgba(248, 113, 113, 0.28);
+
+  --tf-info: #60a5fa;
+  --tf-info-soft: rgba(96, 165, 250, 0.12);
+  --tf-info-border: rgba(96, 165, 250, 0.28);
+
+  --tf-planner: #a78bfa;
+  --tf-planner-soft: rgba(167, 139, 250, 0.12);
+  --tf-planner-border: rgba(167, 139, 250, 0.28);
+
+  --tf-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --tf-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --tf-backdrop: rgba(4, 6, 10, 0.68);
+}
+
+html[data-wb-theme="light"] {
+  --tf-canvas: #f8fafc;
+  --tf-surface: #ffffff;
+  --tf-surface-2: #f1f5f9;
+  --tf-elevated: #ffffff;
+  --tf-hover: rgba(15, 23, 42, 0.04);
+  --tf-active: rgba(15, 23, 42, 0.075);
+  --tf-border: rgba(15, 23, 42, 0.09);
+  --tf-border-strong: rgba(15, 23, 42, 0.18);
+  --tf-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  --tf-text: #0f172a;
+  --tf-text-secondary: #475569;
+  --tf-text-muted: #64748b;
+
+  --tf-accent: #0d9488;
+  --tf-accent-hover: #0f766e;
+  --tf-accent-soft: rgba(13, 148, 136, 0.10);
+  --tf-accent-border: rgba(13, 148, 136, 0.28);
+  --tf-on-accent: #ffffff;
+
+  --tf-success: #059669;
+  --tf-success-soft: rgba(5, 150, 105, 0.10);
+  --tf-success-border: rgba(5, 150, 105, 0.25);
+
+  --tf-warn: #b45309;
+  --tf-warn-soft: rgba(217, 119, 6, 0.11);
+  --tf-warn-border: rgba(217, 119, 6, 0.30);
+
+  --tf-danger: #dc2626;
+  --tf-danger-soft: rgba(220, 38, 38, 0.09);
+  --tf-danger-border: rgba(220, 38, 38, 0.26);
+
+  --tf-info: #2563eb;
+  --tf-info-soft: rgba(37, 99, 235, 0.10);
+  --tf-info-border: rgba(37, 99, 235, 0.26);
+
+  --tf-planner: #7c3aed;
+  --tf-planner-soft: rgba(124, 58, 237, 0.10);
+  --tf-planner-border: rgba(124, 58, 237, 0.26);
+
+  --tf-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --tf-shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --tf-backdrop: rgba(15, 23, 42, 0.35);
+}
+
+/* Scoped workbench container — clean typography, scrollbars, and animations */
+.tf-shell {
+  font-family: Inter, "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--tf-canvas);
+  color: var(--tf-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tf-shell code,
+.tf-shell pre,
+.tf-mono {
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tf-shell ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tf-shell ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tf-shell ::-webkit-scrollbar-thumb {
+  background: var(--tf-border-strong);
+  border-radius: 9999px;
+}
+
+.tf-shell ::-webkit-scrollbar-thumb:hover {
+  background: var(--tf-text-muted);
+}
+
+/* Bridge legacy SettingsTab inside new shell so it inherits Linear tokens cleanly */
+.tf-legacy-bridge {
+  --wb-bg: var(--tf-canvas);
+  --wb-surface: var(--tf-surface);
+  --wb-elevated: var(--tf-surface-2);
+  --wb-hover: var(--tf-hover);
+  --wb-border: var(--tf-border);
+  --wb-border-strong: var(--tf-border-strong);
+  --wb-text: var(--tf-text);
+  --wb-muted: var(--tf-text-secondary);
+  --wb-dim: var(--tf-text-muted);
+  --wb-accent: var(--tf-accent);
+  --wb-accent-weak: var(--tf-accent-soft);
+  --wb-accent-border: var(--tf-accent-border);
+  --wb-on-accent: var(--tf-on-accent);
+  --wb-success: var(--tf-success);
+  --wb-success-weak: var(--tf-success-soft);
+  --wb-warn: var(--tf-warn);
+  --wb-warn-weak: var(--tf-warn-soft);
+  --wb-warn-border: var(--tf-warn-border);
+  --wb-danger: var(--tf-danger);
+  --wb-danger-weak: var(--tf-danger-soft);
+  --wb-info: var(--tf-info);
+  --wb-info-weak: var(--tf-info-soft);
+  --wb-planner: var(--tf-planner);
+  --wb-planner-weak: var(--tf-planner-soft);
+}
+
+@keyframes tf-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tf-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+.tf-animate-in {
+  animation: tf-fade-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tf-pulse-dot {
+  animation: tf-pulse-ring 2.2s ease-out infinite;
+}

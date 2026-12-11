@@ -1,0 +1,21 @@
+FROM golang:1.27.4-alpine AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/tianfa-browserd ./cmd/browserd
+
+FROM alpine:3.22
+# nodejs carries playwright-cli, which drives the page for agent actions
+# (snapshot refs, click by ref). Chromium stays ours: its launch flags are what
+# route every request through the recording proxy.
+RUN apk add --no-cache chromium ca-certificates nodejs npm \
+    && npm i -g @playwright/cli@0.1.25 \
+    && npm cache clean --force
+RUN addgroup -S -g 101 tianfa && adduser -S -D -H -u 100 -G tianfa tianfa \
+    && mkdir -p /run/tianfa-browser /tmp/tianfa-browser /home/tianfa /var/lib/tianfa/browser \
+    && chown -R tianfa:tianfa /run/tianfa-browser /tmp/tianfa-browser /home/tianfa /var/lib/tianfa
+COPY --from=builder /out/tianfa-browserd /usr/local/bin/tianfa-browserd
+USER tianfa
+ENV HOME=/home/tianfa
+ENTRYPOINT ["tianfa-browserd"]

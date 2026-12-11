@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="TianFa banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080B14"/>
+      <stop offset="0.55" stop-color="#0C1324"/>
+      <stop offset="1" stop-color="#131A2C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#3DD6C4" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#3DD6C4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3DD6C4" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#3DD6C4" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#F2B84B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="300" fill="url(#bg)"/>
+  <rect width="1280" height="300" fill="url(#glow)"/>
+  <g stroke="#22304A" stroke-width="1" opacity="0.55">
+    <path d="M0 60H1280M0 120H1280M0 180H1280M0 240H1280"/>
+    <path d="M80 0V300M240 0V300M400 0V300M560 0V300M720 0V300M880 0V300M1040 0V300M1200 0V300"/>
+  </g>
+  <text x="80" y="82" fill="#7C8CA6" font-family="Inter, PingFang SC, Noto Sans SC, sans-serif" font-size="13" letter-spacing="4">AUTHORIZED SECURITY RESEARCH PLATFORM</text>
+  <text x="76" y="168" fill="#F4F7FB" font-family="Inter, PingFang SC, Noto Sans SC, sans-serif" font-size="64" font-weight="700" letter-spacing="6">天罚</text>
+  <text x="232" y="166" fill="#3DD6C4" font-family="Inter, sans-serif" font-size="34" font-weight="600" letter-spacing="8">TIANFA</text>
+  <text x="80" y="214" fill="#C7D2E3" font-family="Inter, PingFang SC, Noto Sans SC, sans-serif" font-size="20" letter-spacing="2">天道有衡，罪漏必罚。</text>
+  <text x="80" y="246" fill="#6E7F99" font-family="Inter, sans-serif" font-size="14" letter-spacing="0.6">Autonomous vulnerability discovery with evidence-first lineage.</text>
+  <g stroke-linecap="round">
+    <path d="M820 214L890 150L960 196L1030 118L1100 166L1170 96" stroke="#2B3B55" stroke-width="2"/>
+    <path d="M890 150L960 196L1030 118" stroke="#3DD6C4" stroke-width="2" opacity="0.75"/>
+    <path d="M1030 118L1100 166" stroke="#F2B84B" stroke-width="2" opacity="0.8"/>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="11" fill="#8FA3BF">
+    <circle cx="820" cy="214" r="7" fill="#131F33" stroke="#3DD6C4" stroke-width="2"/>
+    <circle cx="890" cy="150" r="7" fill="#131F33" stroke="#3DD6C4" stroke-width="2"/>
+    <circle cx="960" cy="196" r="7" fill="#131F33" stroke="#3DD6C4" stroke-width="2"/>
+    <circle cx="1030" cy="118" r="9" fill="#131F33" stroke="#F2B84B" stroke-width="2"/>
+    <circle cx="1100" cy="166" r="7" fill="#131F33" stroke="#3DD6C4" stroke-width="2"/>
+    <circle cx="1170" cy="96" r="7" fill="#131F33" stroke="#E35D6A" stroke-width="2"/>
+    <text x="806" y="242">GOAL</text>
+    <text x="872" y="134">INTENT</text>
+    <text x="940" y="222">FACT</text>
+    <text x="1010" y="100">EVIDENCE</text>
+    <text x="1082" y="190">FINDING</text>
+    <text x="1146" y="80">REPORT</text>
+  </g>
+  <rect x="0" y="296" width="1280" height="4" fill="url(#line)"/>
+</svg>

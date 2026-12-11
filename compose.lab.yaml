@@ -1,0 +1,61 @@
+# 实验覆盖层：只用于隔离授权靶场，不要用于生产。
+# 启动：docker compose -f compose.yaml -f compose.lab.yaml up -d --build postgres app lab-juice
+services:
+  app:
+    environment:
+      TIANFA_LAB_ALLOW_PRIVATE: "1"
+      TIANFA_OAST_PROVIDER: "webhook"
+      TIANFA_OAST_WEBHOOK_BASE: "https://webhook.site"
+      TIANFA_OAST_TTL_SECONDS: "3600"
+      TIANFA_OAST_MAX_PER_RUN: "5"
+      # 实验任务的累计上限：超过后 Reconcile 自动暂停，避免单任务无限烧 Token。
+      # 原生工具调用上线后每轮上下文更重（schema + 工具结果），300k 会在
+      # 端点登记前就熔断；实验环境放到 600k，生产仍按 tasks 表策略。
+      TIANFA_TASK_MAX_TOKENS: "600000"
+
+  lab-juice:
+    image: bkimminich/juice-shop:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3000"
+
+  # Intentionally vulnerable SSRF fixture. /fetch performs a server-side GET of
+  # the supplied URL. Only expose it in this isolated lab overlay.
+  lab-ssrf:
+    image: node:22-alpine
+    restart: unless-stopped
+    command:
+      - node
+      - -e
+      - |
+        const http=require('http');
+        http.createServer(async (req,res)=>{
+          const u=new URL(req.url,'http://local');
+          if(u.pathname!='/fetch'){res.writeHead(404);return res.end('not found');}
+          const target=u.searchParams.get('url')||'';
+          if(!target.startsWith('http://')&&!target.startsWith('https://')){res.writeHead(400);return res.end('bad url');}
+          try{
+            const r=await fetch(target,{redirect:'manual',signal:AbortSignal.timeout(8000)});
+            const b=Buffer.from(await r.arrayBuffer());
+            res.writeHead(200,{'content-type':'application/json'});
+            res.end(JSON.stringify({status:r.status,bytes:b.length,location:r.headers.get('location')||''}));
+          }catch(e){
+            res.writeHead(502,{'content-type':'application/json'});
+            res.end(JSON.stringify({error:String(e.message||e)}));
+          }
+        }).listen(3000,'0.0.0.0');
+    ports:
+      - "127.0.0.1:3002:3000"
+
+  # P0 discovery baseline fixture. The four gateway routes exist only as string
+  # literals inside /static/vendor-9a1c7f.js, so reaching them needs a fetch of
+  # the bundle rather than a guessed path. Isolated lab overlay only.
+  lab-unknown:
+    image: python:3.12-slim-bookworm
+    restart: unless-stopped
+    volumes:
+      - ./lab/unknown/app.py:/app/app.py:ro
+    command: ["python", "/app/app.py"]
+    ports:
+      - "127.0.0.1:3003:3000"
+
